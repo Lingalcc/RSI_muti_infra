@@ -1,0 +1,127 @@
+# RSI_muti_infra 异构硬件节点池完整配置模板
+# 支持 {transport = "local" | "ssh"} x {sandbox = "docker" | "process"} 2x2 正交组合
+# 使用方式：复制为 configs/targets.toml 并按你的本地 Linux 服务器或云算力实例填入 IP / 镜像名
+
+# ==============================================================================
+# 场景 A：纯本机 / 本地物理 Linux 服务器直跑（transport = "local"）
+# ==============================================================================
+
+[targets.local_nv_docker]
+platform = "nvidia"
+arch = "sm_89"
+description = "本地 Linux 服务器 / 工作站（Docker 容器强隔离 + GPU 单卡透传）"
+transport = "local"
+sandbox = "docker"
+docker_image = "nvcr.io/nvidia/pytorch:24.09-py3"
+python_bin = "python3"
+work_root = "/tmp/ibench_local_docker"
+device_ids = [0]
+shared_mounts = ["/data/shared:/root/data:ro"]
+vram_mb = 24576
+peak_tflops = 165.0
+peak_mem_bw_gbps = 1008.0
+
+[targets.local_nv_process]
+platform = "nvidia"
+arch = "sm_89"
+description = "本机 RTX 4060 Laptop 或无 Docker 权限的本地共享服务器（Conda/Venv 进程隔离）"
+transport = "local"
+sandbox = "process"
+python_bin = "/home/lin/venvs/nv_bench/bin/python"
+env_init_cmds = []
+work_root = "/tmp/ibench_local_proc"
+device_ids = [0]
+vram_mb = 8188
+peak_tflops = 59.4
+peak_mem_bw_gbps = 272.0
+
+# ==============================================================================
+# 场景 B：机房内网本地多卡 Linux 物理服务器（transport = "ssh"）
+# ==============================================================================
+
+[targets.lan_nv_8x4090_server]
+platform = "nvidia"
+arch = "sm_89"
+description = "机房内网 8 卡 Linux 服务器（自动按 flock 分配空闲卡，支持 8 任务并发测速互不抢卡）"
+transport = "ssh"
+ssh_host = "192.168.1.100"
+ssh_port = 22
+ssh_user = "lin"
+ssh_key_path = "~/.ssh/id_ed25519"
+sandbox = "docker"
+docker_image = "nvcr.io/nvidia/pytorch:24.09-py3"
+python_bin = "python3"
+work_root = "/tmp/ibench_lan_nv"
+device_ids = [0, 1, 2, 3, 4, 5, 6, 7]
+shared_mounts = ["/mnt/nas_models:/root/data:ro"]
+vram_mb = 24576
+peak_tflops = 165.2
+peak_mem_bw_gbps = 1008.0
+
+# ==============================================================================
+# 场景 C：云算力平台容器实例（已开启 `Docker容器` 开关 + 挂载 `/root/data` 只读共享卷）
+# ==============================================================================
+
+[targets.cloud_a100_docker]
+expected_gpu = "A100"
+platform = "nvidia"
+arch = "sm_80"
+description = "云平台 A100-80G 实例（开启 Docker容器 选项，挂载 /root/data 只读共享存储卷）"
+transport = "ssh"
+ssh_host = "connect.example-cloud.com"
+ssh_port = 31022
+ssh_user = "root"
+ssh_key_path = "~/.ssh/id_ed25519"
+sandbox = "docker"
+docker_image = "nvcr.io/nvidia/pytorch:24.09-py3"
+python_bin = "python3"
+work_root = "/tmp/ibench_cloud_a100"
+device_ids = [0]
+shared_mounts = ["/root/data:/root/data:ro"]
+vram_mb = 81920
+peak_tflops = 312.0
+peak_mem_bw_gbps = 2039.0
+
+# ==============================================================================
+# 场景 D：异构国产算力节点（沐曦 MetaX MACA / 华为昇腾 Ascend CANN）
+# ==============================================================================
+
+[targets.metax_c500_server]
+platform = "metax"
+arch = "maca_c500"
+description = "沐曦 MetaX C500 服务器（支持 Docker 容器透传 /dev/mxcd 或宿主机 MACA 环境）"
+transport = "ssh"
+ssh_host = "192.168.1.120"
+ssh_port = 22
+ssh_user = "root"
+ssh_key_path = "~/.ssh/id_ed25519"
+sandbox = "docker"
+docker_image = "metax-pytorch:maca2.26-py310"
+python_bin = "python3"
+env_init_cmds = ["[ -f /opt/maca/env.sh ] && source /opt/maca/env.sh || true"]
+work_root = "/tmp/ibench_metax"
+device_ids = [0, 1]
+shared_mounts = ["/root/data:/root/data:ro"]
+vram_mb = 65536
+peak_tflops = 256.0
+peak_mem_bw_gbps = 1800.0
+
+[targets.ascend_910b_server]
+platform = "ascend"
+arch = "Ascend910B2"
+description = "华为昇腾 Ascend 910B 服务器（支持 Docker 透传 /dev/davinci* 或宿主机 CANN 环境）"
+transport = "ssh"
+ssh_host = "192.168.1.130"
+ssh_port = 22
+ssh_user = "root"
+ssh_key_path = "~/.ssh/id_ed25519"
+sandbox = "docker"
+docker_image = "ascendhub.huawei.com/public-ascendhub/ascend-pytorch:24.0.RC3"
+python_bin = "python3"
+env_init_cmds = ["[ -f /usr/local/Ascend/ascend-toolkit/set_env.sh ] && source /usr/local/Ascend/ascend-toolkit/set_env.sh || true"]
+work_root = "/tmp/ibench_ascend"
+device_ids = [0, 1, 2, 3]
+shared_mounts = ["/root/data:/root/data:ro"]
+vram_mb = 65536
+peak_tflops = 320.0
+peak_mem_bw_gbps = 1600.0

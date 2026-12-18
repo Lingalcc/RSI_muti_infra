@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Benchmark trial runs & temporary sandboxes
+runs/
+.ibench_tmp/
+configs/targets.toml
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+#private info
+/private_info

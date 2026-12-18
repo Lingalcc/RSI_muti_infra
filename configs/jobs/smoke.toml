@@ -1,0 +1,14 @@
+[job]
+targets_config = "../targets.local.toml"
+benchmarks_dir = "../../benchmarks"
+targets = ["local_cpu"]
+tasks = ["kernel/rmsnorm_residual_fused"]
+n_attempts = 1
+
+[[agents]]
+name = "starter"
+type = "noop"
+
+[[agents]]
+name = "reference"
+type = "oracle"

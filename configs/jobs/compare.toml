@@ -1,0 +1,35 @@
+# One task, three GPUs, one agent, three models. Select a subset with CLI filters.
+[job]
+targets_config = "../targets.nvidia.toml"
+benchmarks_dir = "../../benchmarks"
+targets = ["rtx4090", "a100", "a800"]
+tasks = ["kernel/rmsnorm_residual_fused"]
+n_attempts = 1
+
+# Set each route to an ID accepted by that CLI and your provider account.
+[models.ds]
+opencode = "deepseek/deepseek-v4-pro"
+
+[models.qwen]
+opencode = "alibaba/qwen3.6-plus"
+
+[models.claude]
+opencode = "anthropic/claude-sonnet-4-6"
+claude-code = "claude-sonnet-4-6"
+
+[[agents]]
+name = "opencode"
+type = "opencode"
+models = ["ds", "qwen", "claude"]
+
+# Uncomment to compare the same Claude model across two agents.
+# [[agents]]
+# name = "claude-code"
+# type = "claude-code"
+# models = ["claude"]
+
+# Uncomment to add Codex with an explicit model.
+# [[agents]]
+# name = "codex"
+# type = "codex"
+# model = "gpt-5.4"

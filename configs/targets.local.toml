@@ -1,0 +1,25 @@
+# 开箱即用的本地节点配置（无需修改即可在本机直接运行 doctor / tasks check / run）
+
+[targets.local_cpu]
+platform = "cpu_mock"
+arch = "x86_64"
+description = "本机零依赖 CPU 联调沙箱（用于框架自检、题库校验与离线开发）"
+transport = "local"
+sandbox = "process"
+python_bin = "python3"
+work_root = "/tmp/ibench_local_cpu"
+device_ids = [0]
+
+[targets.local_nv_4060]
+expected_gpu = "RTX 4060 Laptop"
+platform = "nvidia"
+arch = "sm_89"
+description = "本机 NVIDIA RTX 4060 Laptop GPU（Process 沙箱，配置好含 torch/triton 的 python_bin 即可用）"
+transport = "local"
+sandbox = "process"
+python_bin = "python3"
+work_root = "/tmp/ibench_local_nv"
+device_ids = [0]
+vram_mb = 8188
+peak_tflops = 59.4
+peak_mem_bw_gbps = 272.0

@@ -1,0 +1,23 @@
+schema_version = "1.0"
+
+[task]
+id = "kernel/row_int8"
+title = "Per-token symmetric INT8 quantization"
+category = "kernel"
+difficulty = "medium"
+supported_platforms = ["nvidia", "metax", "ascend"]
+
+[workspace]
+editable_globs = ["main.py"]
+forbidden_calls = ["os.system", "subprocess.Popen"]
+
+[agent_budget]
+timeout_sec = 600
+max_dev_evals = 12
+
+[verifier]
+timeout_sec = 180
+repeat_runs = 3
+
+[environment]
+requires_accelerator = true

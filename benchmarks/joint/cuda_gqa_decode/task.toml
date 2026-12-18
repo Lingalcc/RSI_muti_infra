@@ -1,0 +1,24 @@
+schema_version = "1.0"
+
+[task]
+id = "joint/cuda_gqa_decode"
+title = "CUDA KV append and grouped-query decode"
+category = "joint"
+difficulty = "medium"
+supported_platforms = ["nvidia"]
+
+[workspace]
+editable_globs = ["decode.py"]
+forbidden_calls = ["os.system", "subprocess.Popen"]
+
+[agent_budget]
+timeout_sec = 600
+max_dev_evals = 12
+
+[verifier]
+timeout_sec = 120
+repeat_runs = 3
+
+[environment]
+requires_accelerator = true
+min_vram_mb = 4096

@@ -1,0 +1,22 @@
+# Replace template hosts and images before running. No model requests.
+[job]
+targets_config = "../targets.example.toml"
+benchmarks_dir = "../../benchmarks"
+targets = ["cloud_a100_docker", "metax_c500_server", "ascend_910b_server"]
+tasks = [
+    "kernel/masked_softmax",
+    "kernel/swiglu",
+    "kernel/row_int8",
+    "kernel/partial_rope",
+    "kernel/skinny_linear_gelu",
+    "kernel/paged_kv_gather",
+    "system/ragged_prefill",
+    "system/moe_top2",
+    "system/multi_step_decode",
+    "system/chunked_lm_head",
+]
+n_attempts = 1
+
+[[agents]]
+name = "reference"
+type = "oracle"

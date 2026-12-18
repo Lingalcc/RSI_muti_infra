@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibench"
+version = "0.1.0"
+description = "Harbor-inspired Multi-Hardware AI Infra Agent Benchmark & RSI Evaluation Framework (NVIDIA, MetaX, Ascend)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "RSI_muti_infra Contributors" }
+]
+# Layer 1 Core Harness intentionally requires ZERO third-party dependencies
+# so the controller runs out-of-the-box on any Linux host or offline cluster.
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ibench = "ibench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

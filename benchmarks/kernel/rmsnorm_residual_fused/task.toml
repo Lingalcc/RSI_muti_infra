@@ -1,0 +1,25 @@
+schema_version = "1.0"
+
+[task]
+id = "kernel/rmsnorm_residual_fused"
+title = "Fused Residual Add + RMSNorm Operator Optimization"
+category = "kernel"
+difficulty = "easy"
+supported_platforms = ["nvidia", "metax", "ascend", "cpu_mock"]
+
+[workspace]
+editable_globs = ["solution.py", "kernels/**/*"]
+forbidden_calls = ["os.system", "subprocess.Popen"]
+
+[agent_budget]
+timeout_sec = 600.0
+max_dev_evals = 12
+
+[verifier]
+timeout_sec = 120.0
+repeat_runs = 3
+
+[environment]
+requires_accelerator = false
+min_vram_mb = 0
+shared_readonly_mounts = []

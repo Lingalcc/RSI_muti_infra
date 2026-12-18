@@ -1,0 +1,28 @@
+[job]
+targets_config = "../targets.nvidia.toml"
+benchmarks_dir = "../../benchmarks"
+targets = ["rtx4090", "a100", "a800"]
+tasks = ["kernel/rmsnorm_residual_fused", "joint/cuda_gqa_decode"]
+n_attempts = 3
+
+# Configure the exact CLI and model versions for a formal comparison.
+# Put credentials in the CLI's own login/key store, never here.
+[[agents]]
+name = "codex"
+type = "external"
+format = "codex"
+model = ""
+command = '''codex exec ${IBENCH_MODEL:+--model "$IBENCH_MODEL"} --json --ephemeral --skip-git-repo-check --sandbox workspace-write 'Read INSTRUCTION.md and HARDWARE_CONTEXT.json. Optimize the editable files. Use ibench-dev-eval --mode bench for measurements (fallback path ./.ibench_requests/ibench-dev-eval). Give a brief public summary of your changes and measurements.' '''
+
+[[agents]]
+name = "claude-code"
+type = "external"
+format = "claude"
+model = ""
+command = '''claude ${IBENCH_MODEL:+--model "$IBENCH_MODEL"} -p 'Read INSTRUCTION.md and HARDWARE_CONTEXT.json. Optimize the editable files. Use ibench-dev-eval --mode bench for measurements (fallback path ./.ibench_requests/ibench-dev-eval). Give a brief public summary of your changes and measurements.' --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools 'Read' 'Edit' 'Write' 'Bash(ibench-dev-eval:*)' '''
+
+# [[agents]]
+# name = "api-model"
+# type = "llm-rsi"
+# model = "set-your-model"
+# max_turns = 12

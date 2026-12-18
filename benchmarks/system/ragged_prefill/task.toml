@@ -1,0 +1,23 @@
+schema_version = "1.0"
+
+[task]
+id = "system/ragged_prefill"
+title = "Ragged causal prefill engine"
+category = "system"
+difficulty = "hard"
+supported_platforms = ["nvidia", "metax", "ascend"]
+
+[workspace]
+editable_globs = ["main.py", "*.py"]
+forbidden_calls = ["os.system", "subprocess.Popen"]
+
+[agent_budget]
+timeout_sec = 1200
+max_dev_evals = 20
+
+[verifier]
+timeout_sec = 180
+repeat_runs = 3
+
+[environment]
+requires_accelerator = true

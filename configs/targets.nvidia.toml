@@ -1,0 +1,25 @@
+# Use the corresponding host aliases from ~/.ssh/config, or override via --config.
+# Set python_bin to a CUDA PyTorch environment on each worker.
+[targets.rtx4090]
+platform = "nvidia"
+expected_gpu = "RTX 4090"
+transport = "ssh"
+ssh_host = "gpu-4090"
+python_bin = "python3"
+device_ids = [0]
+
+[targets.a100]
+platform = "nvidia"
+expected_gpu = "A100"
+transport = "ssh"
+ssh_host = "gpu-a100"
+python_bin = "python3"
+device_ids = [0]
+
+[targets.a800]
+platform = "nvidia"
+expected_gpu = "A800"
+transport = "ssh"
+ssh_host = "gpu-a800"
+python_bin = "python3"
+device_ids = [0]

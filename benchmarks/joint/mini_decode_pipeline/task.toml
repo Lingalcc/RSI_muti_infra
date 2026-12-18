@@ -1,0 +1,25 @@
+schema_version = "1.0"
+
+[task]
+id = "joint/mini_decode_pipeline"
+title = "Joint RoPE + KV Cache Layout + Grouped-Query Attention Decode Co-Optimization"
+category = "joint"
+difficulty = "hard"
+supported_platforms = ["cpu_mock"]
+
+[workspace]
+editable_globs = ["rope_op.py", "kv_store.py", "pipeline.py"]
+forbidden_calls = ["os.system"]
+
+[agent_budget]
+timeout_sec = 900.0
+max_dev_evals = 15
+
+[verifier]
+timeout_sec = 120.0
+repeat_runs = 3
+
+[environment]
+requires_accelerator = false
+min_vram_mb = 0
+shared_readonly_mounts = []

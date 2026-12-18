@@ -1,0 +1,25 @@
+schema_version = "1.0"
+
+[task]
+id = "kv_cache/paged_kv_int8_quant"
+title = "Stateful KV Cache Per-Token Quantization & Decode Attention"
+category = "kv_cache"
+difficulty = "medium"
+supported_platforms = ["cpu_mock"]
+
+[workspace]
+editable_globs = ["kv_cache.py"]
+forbidden_calls = ["os.system"]
+
+[agent_budget]
+timeout_sec = 600.0
+max_dev_evals = 15
+
+[verifier]
+timeout_sec = 120.0
+repeat_runs = 3
+
+[environment]
+requires_accelerator = false
+min_vram_mb = 0
+shared_readonly_mounts = []
